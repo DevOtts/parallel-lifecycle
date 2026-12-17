@@ -6,9 +6,11 @@
 # Internal context kept locally for reference, not for the public repo
 references/
 
-# build-it (legacy .fable-it-reports/ kept ignored) run reports
-.build-it-reports/
-.fable-it-reports/
+# build-it run reports: new home .do-it/build/reports/; the old names stay ignored (no trailing slash,
+# so a symlink left by `do-it migrate` is ignored too)
+.do-it/build/reports/
+.build-it-reports
+.fable-it-reports
 
 # OS / editor noise
 .DS_Store
