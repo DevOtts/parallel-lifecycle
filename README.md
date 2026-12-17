@@ -276,6 +276,10 @@ floor runs anywhere a shell does, and the skill installs anywhere the open
 provision each worktree with one command (or your own git hook) instead of the
 automatic session wiring.
 
+## Where files go
+
+parallel-lifecycle writes only per-worktree state: `.env.worktree`, `.wt/` and `.claude/worktrees/` (all git-ignored, unchanged). It keeps nothing in the do-it stage folders. When it runs under do-it, the run's build reports live in `.do-it/build/reports/` and the build state in `.do-it/build/state/`; projects not yet migrated keep their old folders (`.build-it-reports/`, `.fable-it-reports/`, `.taskstate/`) until `do-it migrate`. Nothing here reads them.
+
 ## License
 
 MIT — see [LICENSE](LICENSE) and [plugin.json](plugins/parallel-lifecycle/.claude-plugin/plugin.json). Use it, fork it, ship with it.
